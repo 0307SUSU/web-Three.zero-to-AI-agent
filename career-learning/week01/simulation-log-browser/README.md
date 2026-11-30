@@ -366,6 +366,17 @@ validateSimulationLogFile(value)
 - [x] 编写解析测试：9 个用例通过；
 - [x] 编写搜索测试：8 个用例通过；合计 17/17。
 
+## React 页面进度
+
+- [x] Vite + React 工程骨架；
+- [x] 五个组件契约；
+- [x] `LogList`：列表、空状态、稳定 key；
+- [x] `StatusView`：idle 与 parse-error 可区分 Props；
+- [ ] `SearchControls`；
+- [ ] `DataLoader`；
+- [ ] `App` 状态编排；
+- [ ] 页面组件测试。
+
 ## 阶段 1 验收
 
 - 能用 TypeScript 表达外部数据的类型约束（数据契约）；

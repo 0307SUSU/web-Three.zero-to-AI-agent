@@ -151,7 +151,7 @@ export function validateSimulationLogFile(raw: unknown): ParseResult {
     }
   }
 
-  if (errors.length > 0) {
+  if (errors.length > 0 || !isNonEmptyString(runId)) {
     return {
       ok: false,
       errors,

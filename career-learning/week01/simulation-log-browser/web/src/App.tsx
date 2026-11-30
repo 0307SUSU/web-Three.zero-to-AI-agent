@@ -35,6 +35,17 @@ Props 输入：status: "idle" | "parse-error"；errors?: string[]，仅 parse-er
 渲染什么：idle 时显示"请选择一个 JSON 日志文件"；parse-error 时显示"文件内容不合法"并逐条列出 errors
 边界情况：status 为 parse-error 但 errors 为空时，显示默认文案"数据格式不合法"
 */
+
+import sampleLogs from "../../sampleLogs.json";
+import { LogList } from "./LogList";
+
+import { validateSimulationLogFile } from "../../simulationLog";
+
+const sampleResult = validateSimulationLogFile(sampleLogs);
+
 export function App() {
-  return <div>仿真日志浏览器</div>;
+  if (!sampleResult.ok) {
+    return <p>{sampleResult.errors.join("；")}</p>;
+  }
+  return <LogList logs={sampleResult.data.logs} />;
 }
