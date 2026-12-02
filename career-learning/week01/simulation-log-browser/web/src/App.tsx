@@ -36,16 +36,73 @@ Props 输入：status: "idle" | "parse-error"；errors?: string[]，仅 parse-er
 边界情况：status 为 parse-error 但 errors 为空时，显示默认文案"数据格式不合法"
 */
 
-import sampleLogs from "../../sampleLogs.json";
+import { useState } from "react";
+
+import type {
+  LogLevel,
+  ParseResult,
+  SimulationLog,
+} from "../../simulationLog";
+import { searchLogs } from "../../simulationLog";
+import { DataLoader } from "./DataLoader";
 import { LogList } from "./LogList";
+import { SearchControls } from "./SearchControls";
+import { StatusView } from "./StatusView";
 
-import { validateSimulationLogFile } from "../../simulationLog";
-
-const sampleResult = validateSimulationLogFile(sampleLogs);
+type FileState = "idle" | "loaded" | "parse-error";
 
 export function App() {
-  if (!sampleResult.ok) {
-    return <p>{sampleResult.errors.join("；")}</p>;
+  const [logs, setLogs] = useState<SimulationLog[]>([]);
+  const [fileState, setFileState] =
+    useState<FileState>("idle");
+  const [errors, setErrors] = useState<string[]>([]);
+  const [query, setQuery] = useState("");
+  const [level, setLevel] =
+    useState<LogLevel | "all">("all");
+
+  const filteredLogs = searchLogs(logs, query, level);
+
+  function handleParseResult(result: ParseResult): void {
+    if (result.ok) {
+      setLogs(result.data.logs);
+      setErrors([]);
+      setFileState("loaded");
+      return;
+    }
+
+    setLogs([]);
+    setErrors(result.errors);
+    setFileState("parse-error");
   }
-  return <LogList logs={sampleResult.data.logs} />;
+
+  return (
+    <main>
+      <h1>仿真日志浏览器</h1>
+
+      <DataLoader onParseResult={handleParseResult} />
+
+      {fileState === "idle" && (
+        <StatusView status="idle" />
+      )}
+
+      {fileState === "parse-error" && (
+        <StatusView
+          status="parse-error"
+          errors={errors}
+        />
+      )}
+
+      {fileState === "loaded" && (
+        <>
+          <SearchControls
+            query={query}
+            level={level}
+            onQueryChange={setQuery}
+            onLevelChange={setLevel}
+          />
+          <LogList logs={filteredLogs} />
+        </>
+      )}
+    </main>
+  );
 }

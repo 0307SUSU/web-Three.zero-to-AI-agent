@@ -372,10 +372,10 @@ validateSimulationLogFile(value)
 - [x] 五个组件契约；
 - [x] `LogList`：列表、空状态、稳定 key；
 - [x] `StatusView`：idle 与 parse-error 可区分 Props；
-- [ ] `SearchControls`；
-- [ ] `DataLoader`；
-- [ ] `App` 状态编排；
-- [ ] 页面组件测试。
+- [x] `SearchControls`：受控输入、level 下拉和回调；
+- [x] `DataLoader`：文件读取、JSON 解析和错误回调；
+- [x] `App` 状态编排：加载、错误、搜索和列表联动；
+- [x] 页面组件测试：7/7 通过。
 
 ## 阶段 1 验收
 
