@@ -66,12 +66,7 @@ function isSimulationLog(
   }
 
   const level = value.level;
-  if (
-    level !== "info" &&
-    level !== "debug" &&
-    level !== "warning" &&
-    level !== "error"
-  ) {
+  if (!isLogLevel(level)) {
     errors.push(`${path}.level 必须是 info、debug、warning 或 error`);
     valid = false;
   }
@@ -166,4 +161,17 @@ export function validateSimulationLogFile(raw: unknown): ParseResult {
       logs: validLogs,
     },
   };
+}
+
+function isLogLevel(value: unknown):value is LogLevel{
+  if (
+    value !== "info" &&
+    value !== "debug" &&
+    value !== "warning" &&
+    value !== "error"
+  ) {
+    return false;
+  }else {
+    return true
+  }
 }
