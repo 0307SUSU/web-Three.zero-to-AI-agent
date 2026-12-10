@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "map": "node scripts/serve-map.js"
+  },
   "devDependencies": {
     "@types/node": "^26.6.6"
   }

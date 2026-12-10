@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>能力地图</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    #toolbar {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 8px 12px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    #toolbar strong {
+      font-size: 14px;
+      margin-right: 4px;
+    }
+    #toolbar button {
+      border: 1px solid #d0d0d0;
+      background: #fff;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    #toolbar button.active {
+      background: #1f6feb;
+      color: #fff;
+      border-color: #1f6feb;
+    }
+    #mm {
+      width: 100vw;
+      height: 100vh;
+    }
+    #error {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      color: #c62828;
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      max-width: 70vw;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div id="toolbar">
+    <strong>能力地图</strong>
+    <button data-f="all" class="active">全部</button>
+    <button data-f="🟢">🟢 已掌握</button>
+    <button data-f="🟡">🟡 部分掌握</button>
+    <button data-f="🔴">🔴 未掌握</button>
+    <button data-f="⚪">⚪ 未开始</button>
+    <button data-f="🟠">🟠 经历未验证</button>
+  </div>
+
+  <svg id="mm"></svg>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/markmap-view@0.18/dist/browser/index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/markmap-lib@0.18.13/dist/browser/index.iife.js"></script>
+  <script>
+    const COLORS = {
+      "🟢": "#2e7d32",
+      "🟡": "#f9a825",
+      "🔴": "#c62828",
+      "⚪": "#9e9e9e",
+      "🟠": "#ef6c00",
+    };
+
+    let mm = null;
+    let fullRoot = null;
+
+    // 只取能力树正文，去掉图例和规则段落
+    function extractBody(md) {
+      const idx = md.indexOf("# 一、前端交付");
+      return idx >= 0 ? md.slice(idx) : md;
+    }
+
+    function nodeText(node) {
+      return (node && node.content) || "";
+    }
+
+    function paint(node) {
+      const text = nodeText(node);
+      for (const [emoji, color] of Object.entries(COLORS)) {
+        if (text.includes(emoji)) {
+          node.payload = node.payload || {};
+          node.payload.color = color;
+          break;
+        }
+      }
+      (node.children || []).forEach(paint);
+    }
+
+    // 保留含目标状态的叶子及其祖先；all 不过滤
+    function filterNode(node, flag) {
+      const kept = (node.children || [])
+        .map((child) => filterNode(child, flag))
+        .filter(Boolean);
+      const selfMatch = nodeText(node).includes(flag);
+      if (selfMatch || kept.length > 0) {
+        return { ...node, children: kept };
+      }
+      return null;
+    }
+
+    async function load() {
+      const res = await fetch("./ability-map.md");
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const md = await res.text();
+
+      const transformer = new markmap.Transformer();
+      const { root } = transformer.transform(extractBody(md));
+      paint(root);
+      fullRoot = root;
+
+      mm = markmap.Markmap.create(
+        "#mm",
+        {
+          spacingHorizontal: 90,
+          spacingVertical: 14,
+          initialExpandLevel: 2,
+        },
+        root
+      );
+    }
+
+    document.querySelectorAll("#toolbar button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#toolbar button").forEach((b) =>
+          b.classList.remove("active")
+        );
+        btn.classList.add("active");
+        const flag = btn.dataset.f;
+        const root = flag === "all" ? fullRoot : filterNode(fullRoot, flag);
+        if (root) mm.setData(root);
+      });
+    });
+
+    load().catch((err) => {
+      const div = document.createElement("div");
+      div.id = "error";
+      div.textContent =
+        "加载 ability-map.md 失败：" +
+        err.message +
+        "。请通过本地静态服务打开本目录（例如 npx serve docs/ability-map），不要用 file:// 直接双击。";
+      document.body.appendChild(div);
+    });
+  </script>
+</body>
+</html>
