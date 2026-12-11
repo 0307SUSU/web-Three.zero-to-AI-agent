@@ -14,13 +14,14 @@
 | `docs/知识体系.md` | 24 周能力时间线、阶段路线图与自检入口；能力明细见能力地图 |
 | `docs/ability-map/ability-map.md` | 能力树唯一数据源：领域 > 子领域 > 能力项，挂状态、证据与问题编号 |
 | `docs/ability-map/ability-map.html` | 能力地图交互思维导图（按状态筛选），本地静态服务打开 |
+| `docs/knowledge/` | 知识点结论手册：按能力树组织的叶子卡片，回顾主入口 |
 | `docs/协作协议.md` | 双机与两套 Codex 的同步、验收和 Git 协作规则 |
 | `docs/方向与求职.md` | 具身智能数据可视化方向、目标公司与薪资策略 |
 | `docs/交接记录.md` | 每次学习结束的跨机交接状态 |
 | `career-learning/README.md` | 练习区状态、运行命令和学习进度 |
 | `career-learning/week01/` | 第 1 周的任务说明、实现和测试 |
 
-不创建每日独立复习文件，已掌握和未掌握的知识统一维护在 `docs/复习文档.md` 中。
+不创建每日独立复习文件；稳定结论沉淀在 `docs/knowledge/` 手册卡片，当天轨迹与错误编号记在 `docs/复习文档.md`。
 
 ## 能力地图（概览）
 
@@ -161,7 +162,7 @@
 
 当前任务只使用自造合成 JSON，先完成类型约束（数据契约）、`unknown` 运行时校验和搜索，再进入 React 列表与空状态。
 
-当前下一步：为仿真日志浏览器增加排序状态和派生排序结果。
+当前下一步：前端交付第一档闭卷摸底（JS → TS → React → 测试 → 工程化），逐叶回填 `docs/knowledge/` 卡片；排序主线暂停。
 
 各能力项的掌握状态、证据和问题编号见上方[能力地图概览](#能力地图概览)与 [`docs/ability-map/ability-map.md`](docs/ability-map/ability-map.md)，此处不再单列清单。
 
@@ -229,10 +230,14 @@ npm run typecheck
 │   ├── 协作协议.md
 │   ├── 方向与求职.md
 │   ├── 交接记录.md
-│   └── ability-map
-│       ├── ability-map.md
-│       ├── ability-map.html
-│       └── README.md
+│   ├── ability-map
+│   │   ├── ability-map.md
+│   │   ├── ability-map.html
+│   │   └── README.md
+│   └── knowledge
+│       ├── README.md
+│       ├── 01-js.md
+│       └── ...（按子领域分文件的叶子卡片）
 └── career-learning
     ├── README.md
     ├── package.json

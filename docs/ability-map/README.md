@@ -35,4 +35,4 @@ npx serve docs/ability-map -l 4173
 
 - 改能力状态、证据、归类，只改 `ability-map.md`；HTML 刷新即同步，不在 HTML 里手写第二份树；
 - 状态判定标准和更新规则见 `ability-map.md` 顶部；
-- 行为问题和复发次数记到 `docs/能力问题分析.md`，知识点细节记到 `docs/复习文档.md`。
+- 行为问题和复发次数记到 `docs/能力问题分析.md`；知识点稳定结论记到 [`../knowledge/`](../knowledge/) 手册卡片，当天轨迹记到 `docs/复习文档.md`。
