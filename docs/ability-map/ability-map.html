@@ -28,6 +28,11 @@
       font-size: 14px;
       margin-right: 4px;
     }
+    #toolbar a.portal-link {
+      font-size: 13px;
+      color: #1f6feb;
+      margin-right: 4px;
+    }
     #toolbar button {
       border: 1px solid #d0d0d0;
       background: #fff;
@@ -91,6 +96,7 @@
 <body>
   <div id="toolbar">
     <strong>能力地图</strong>
+    <a class="portal-link" href="../site/index.html">← 知识库门户</a>
     <button data-f="all" class="active">全部</button>
     <button data-f="🟢">🟢 已掌握</button>
     <button data-f="🟡">🟡 部分掌握</button>
@@ -180,12 +186,32 @@
       }
     }
 
+    // 把 ../knowledge/01-js.md 这类相对链接解析为相对 docs 的路径。
+    function resolveDocsPath(href) {
+      const [target] = href.split('#');
+      if (/^https?:\/\//.test(target) || target.startsWith('mailto:')) return null;
+      const segs = [];
+      for (const seg of target.split('/')) {
+        if (seg === '..') segs.pop();
+        else if (seg === '.' || seg === '') continue;
+        else segs.push(seg);
+      }
+      return segs.join('/');
+    }
+
     function linkify(text) {
-      return text
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank">$1</a>');
+      const esc = (s) =>
+        s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return esc(text).replace(
+        /\[([^\]]+)\]\(([^)]+)\)/g,
+        (m, label, href) => {
+          const docsPath = resolveDocsPath(href);
+          if (docsPath) {
+            return `<a href="../site/index.html#/doc/${docsPath}" target="_blank">${label}</a>`;
+          }
+          return `<a href="${href}" target="_blank">${label}</a>`;
+        }
+      );
     }
 
     function showPanel(content) {

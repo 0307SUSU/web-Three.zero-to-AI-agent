@@ -1,5 +1,6 @@
 {
   "scripts": {
+    "site": "node scripts/serve-map.js",
     "map": "node scripts/serve-map.js"
   },
   "devDependencies": {

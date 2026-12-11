@@ -8,6 +8,7 @@
 
 | 文档 | 用途 |
 |---|---|
+| 浏览站（本地） | `docs/site/` 门户：浏览器内阅读手册、问题分析、复习文档与路线计划，并嵌入能力地图；仓库根目录 `npm run site` 启动（端口 4173） |
 | `docs/转型主线计划.md` | 24 周转型计划、能力标准、阶段任务、求职策略和动态调整规则 |
 | `docs/复习文档.md` | 全仓库唯一的复习文档，持续记录知识、代码、测试、错误和面试表达 |
 | `docs/能力问题分析.md` | 记录能力缺口、错误习惯、根因、纠正动作和复发状态 |
@@ -25,7 +26,7 @@
 
 ## 能力地图（概览）
 
-> 唯一数据源：[`docs/ability-map/ability-map.md`](docs/ability-map/ability-map.md)；交互思维导图：[`ability-map.html`](docs/ability-map/ability-map.html)（用本地静态服务打开，不要双击 `file://`）。
+> 唯一数据源：[`docs/ability-map/ability-map.md`](docs/ability-map/ability-map.md)；交互思维导图：[`ability-map.html`](docs/ability-map/ability-map.html)，也可经浏览站门户 `npm run site` 进入（不要双击 `file://`）。
 > 状态统计：🟢 已掌握 3 · 🟡 部分掌握 25 · 🔴 未掌握 20 · ⚪ 未开始 27 · 🟠 部分经历未验证 5，共 80 项。下方为快照，证据、问题编号和备注以 md 为准。
 
 ### 一、前端交付
@@ -180,6 +181,16 @@
 - 不以学习时长或课程进度代替实际掌握；
 - 根据实际表现动态调整后续难度、顺序和周期。
 
+## 浏览站
+
+仓库根目录启动本地静态浏览站（门户 + 文档阅读 + 能力地图嵌入）：
+
+```bash
+npm run site
+```
+
+浏览器打开 `http://localhost:4173/site/index.html`（不要双击 `file://`）。站点是只读浏览层，学习结论、练习代码与测试仍在 `docs/`、`career-learning/` 原目录。
+
 ## 运行练习
 
 进入练习目录：
@@ -234,6 +245,10 @@ npm run typecheck
 │   │   ├── ability-map.md
 │   │   ├── ability-map.html
 │   │   └── README.md
+│   ├── site
+│   │   ├── index.html
+│   │   ├── app.js
+│   │   └── site.css
 │   └── knowledge
 │       ├── README.md
 │       ├── 01-js.md
