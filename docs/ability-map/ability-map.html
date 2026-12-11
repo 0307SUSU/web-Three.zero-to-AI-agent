@@ -56,6 +56,36 @@
       max-width: 70vw;
       font-size: 13px;
     }
+    #panel {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      width: 320px;
+      max-height: calc(100vh - 24px);
+      overflow: auto;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      z-index: 9;
+      display: none;
+    }
+    #panel h3 { margin: 0 24px 8px 0; font-size: 14px; }
+    #panel .row { margin: 6px 0; }
+    #panel .label { color: #666; }
+    #panel a { color: #1f6feb; }
+    #panel .close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-size: 16px;
+      color: #666;
+    }
   </style>
 </head>
 <body>
@@ -70,6 +100,12 @@
   </div>
 
   <svg id="mm"></svg>
+
+  <aside id="panel">
+    <button class="close" id="panelClose" title="关闭">×</button>
+    <h3 id="panelTitle"></h3>
+    <div id="panelBody"></div>
+  </aside>
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
   <script src="https://cdn.jsdelivr.net/npm/markmap-view@0.18/dist/browser/index.js"></script>
@@ -120,10 +156,61 @@
       return null;
     }
 
+    const leafMap = {};
+
+    function norm(s) {
+      return (s || "")
+        .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+        .replace(/[`*#]/g, "")
+        .replace(/\s+/g, "")
+        .trim();
+    }
+
+    function parseLeaves(md) {
+      Object.keys(leafMap).forEach((k) => delete leafMap[k]);
+      let current = null;
+      for (const line of md.split("\n")) {
+        const h = line.match(/^###\s+(.*)/);
+        if (h) {
+          current = h[1].trim();
+          leafMap[norm(current)] = { title: current, lines: [] };
+          continue;
+        }
+        if (current) leafMap[norm(current)].lines.push(line);
+      }
+    }
+
+    function linkify(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank">$1</a>');
+    }
+
+    function showPanel(content) {
+      const leaf = leafMap[norm(content)];
+      if (!leaf) return;
+      document.getElementById("panelTitle").textContent = leaf.title;
+      const body = document.getElementById("panelBody");
+      body.innerHTML = leaf.lines
+        .filter((l) => l.trim())
+        .map((l) => {
+          const m = l.match(/^-\s*([^：:]+)[：:](.*)$/);
+          if (m) {
+            return `<div class="row"><span class="label">${m[1].trim()}：</span>${linkify(m[2].trim())}</div>`;
+          }
+          return `<div class="row">${linkify(l.replace(/^-\s*/, ""))}</div>`;
+        })
+        .join("");
+      document.getElementById("panel").style.display = "block";
+    }
+
     async function load() {
       const res = await fetch("./ability-map.md");
       if (!res.ok) throw new Error("HTTP " + res.status);
       const md = await res.text();
+      parseLeaves(md);
 
       const transformer = new markmap.Transformer();
       const { root } = transformer.transform(extractBody(md));
@@ -139,7 +226,24 @@
         },
         root
       );
+
+      const svg = document.getElementById("mm");
+      svg.addEventListener("click", (e) => {
+        let el = e.target;
+        while (el && el !== svg) {
+          const datum = el.__data__;
+          if (datum && datum.content) {
+            showPanel(datum.content);
+            return;
+          }
+          el = el.parentNode;
+        }
+      });
     }
+
+    document.getElementById("panelClose").addEventListener("click", () => {
+      document.getElementById("panel").style.display = "none";
+    });
 
     document.querySelectorAll("#toolbar button").forEach((btn) => {
       btn.addEventListener("click", () => {

@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const { exec } = require('child_process');
 
-const root = path.join(__dirname, '..', 'docs', 'ability-map');
+const root = path.join(__dirname, '..', 'docs');
 const PORT = 4173;
 
 const MIME = {
@@ -19,9 +19,14 @@ const MIME = {
 
 const server = http.createServer((req, res) => {
   let urlPath = decodeURIComponent(req.url.split('?')[0]);
-  if (urlPath === '/') urlPath = '/ability-map.html';
+  if (urlPath === '/') urlPath = '/ability-map/ability-map.html';
 
   const file = path.join(root, urlPath);
+  if (!file.startsWith(root)) {
+    res.writeHead(403);
+    res.end('403 Forbidden');
+    return;
+  }
   fs.readFile(file, (err, data) => {
     if (err) {
       res.writeHead(404);
