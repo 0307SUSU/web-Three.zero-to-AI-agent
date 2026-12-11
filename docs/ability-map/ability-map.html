@@ -47,8 +47,8 @@
       border-color: #1f6feb;
     }
     #mm {
-      width: 100vw;
-      height: 100vh;
+      width: 100%;
+      height: 100%;
     }
     #error {
       position: fixed;
@@ -246,8 +246,10 @@
       mm = markmap.Markmap.create(
         "#mm",
         {
-          spacingHorizontal: 90,
-          spacingVertical: 14,
+          spacingHorizontal: 110,
+          spacingVertical: 8,
+          fitRatio: 0.98,
+          autoFit: true,
           initialExpandLevel: 2,
         },
         root

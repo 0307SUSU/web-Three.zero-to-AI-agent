@@ -109,6 +109,7 @@ function renderSidebar(activePath, activeTop) {
 }
 
 async function renderDoc(path) {
+  content.classList.remove('full-width');
   renderSidebar(path, null);
   let mdText;
   try {
@@ -136,6 +137,7 @@ function escapeHtml(s) {
 }
 
 function renderHome() {
+  content.classList.remove('full-width');
   renderSidebar(null, 'home');
   const cards = GROUPS.map((group) => {
     const links = group.items
@@ -164,6 +166,7 @@ function renderHome() {
 }
 
 function renderMap() {
+  content.classList.add('full-width');
   renderSidebar(null, 'map');
   content.innerHTML = '<iframe class="map-frame" src="/ability-map/ability-map.html"></iframe>';
 }
