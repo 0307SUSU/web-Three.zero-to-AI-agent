@@ -77,25 +77,39 @@ function rewriteLinks(container, baseDocPath) {
   });
 }
 
-function renderSidebar(activePath) {
+function renderSidebar(activePath, activeTop) {
   sidebar.innerHTML = '';
+  const top = [
+    { route: 'home', label: '概览', href: '#/home' },
+    { route: 'map', label: '能力地图', href: '#/map' },
+  ];
+  top.forEach((t) => {
+    const link = document.createElement('a');
+    link.className = 'doc-link' + (activeTop === t.route ? ' active' : '');
+    link.href = t.href;
+    link.textContent = t.label;
+    sidebar.appendChild(link);
+  });
   GROUPS.forEach((group) => {
+    const section = document.createElement('div');
+    section.className = 'side-section';
     const title = document.createElement('div');
     title.className = 'group-title';
     title.textContent = group.title;
-    sidebar.appendChild(title);
+    section.appendChild(title);
     group.items.forEach((item) => {
       const link = document.createElement('a');
       link.className = 'doc-link' + (item.path === activePath ? ' active' : '');
       link.href = '#/doc/' + item.path;
       link.textContent = item.label;
-      sidebar.appendChild(link);
+      section.appendChild(link);
     });
+    sidebar.appendChild(section);
   });
 }
 
 async function renderDoc(path) {
-  renderSidebar(path);
+  renderSidebar(path, null);
   let mdText;
   try {
     const res = await fetch('/' + path);
@@ -122,7 +136,7 @@ function escapeHtml(s) {
 }
 
 function renderHome() {
-  renderSidebar(null);
+  renderSidebar(null, 'home');
   const cards = GROUPS.map((group) => {
     const links = group.items
       .map((item) => `<a href="#/doc/${item.path}">${item.label}</a>`)
@@ -150,7 +164,7 @@ function renderHome() {
 }
 
 function renderMap() {
-  renderSidebar(null);
+  renderSidebar(null, 'map');
   content.innerHTML = '<iframe class="map-frame" src="/ability-map/ability-map.html"></iframe>';
 }
 
