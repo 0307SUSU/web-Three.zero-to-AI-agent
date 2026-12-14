@@ -5,23 +5,28 @@
 
 const logs = [
     {
-        message: 'Route planning started'
+        message: 'Route planning started',
+        level: 'error'
     },
     {
-        message: ''
+        message: '',
+        level: 'warning'
     },
     {
-        message: 'Position confidence dropped'
+        message: 'Position confidence dropped',
+        level: 'info'
     },
     {
-        message: '    '
+        message: '    ',
+        level: 'sucoces'
     },
     {
-        message: 'No valid route found'
+        message: 'No valid route found',
+        level: 'all'
     }
 ]
 
-const filterredlogs = logs.filter((log)=>{
+const filteredlogs = logs.filter((log)=>{
     // 去掉空字符串和空格字符串该用什么方法？trim()方法,该方法怎么用？该方法会返回一个新字符串，该字符串会去掉字符串两端的空格
     return log.message.trim() !== '';
 }) // [{message: 'Route planning started' },{message: 'Position confidence dropped'},{message: 'No valid route found'}]
@@ -38,16 +43,12 @@ const data = [
     { name: '', age: 18 }
 ]
 
-const filterreddata = data.filter((item)=>{
+const filtereddata = data.filter((item)=>{
     // 先筛出要过滤的条件：name有可能是undefined或字符串，字符串还是原来的过滤掉空的和未填的，在此之上需要同时过滤掉undefined。判断name是不是undefined的方法有哪些？
-    return item.name != null &&item.name?.trim() !== '';
+    return item.name != null &&item.name.trim() !== '';
 })
 
 // reduce
-
-/**
-
- */
 
 const errorCount = logs.reduce((acc, log) => {
     // ① acc：累加器，当前已经累计到的数量
