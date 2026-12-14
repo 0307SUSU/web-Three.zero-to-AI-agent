@@ -92,28 +92,46 @@ const sampleLogs = [
 //       （map 不筛选，空串、纯空格消息也照样保留）。
 // 预期（6 条）：'ROUTE PLANNING STARTED'、''、'POSITION CONFIDENCE DROPPED'、'    '、'NO VALID ROUTE FOUND'、'MOTOR OVERHEAT'
 // TODO: const upperMessages = sampleLogs.map((log) => { ... })
-const upperMessages = []
+const upperMessages = sampleLogs.map((log)=>{
+    return log.message.toUpperCase();
+})
 
 // 题 2 · filter（筛选，回调返回布尔）
 // 需求：筛出 level === 'error' 的条目，返回新数组。
 // 预期：2 条（第 5、6 条）
 // TODO: const errorLogs = sampleLogs.filter((log) => { ... })
-const errorLogs = []
+const errorLogs = sampleLogs.filter((log)=>{
+    return log.level === 'error';
+})
 
 // 题 3 · reduce（多对一 · 计数，初始值 0）
 // 需求：统计 error 日志条数。
 // 预期：2
 // TODO: const sampleErrorCount = sampleLogs.reduce((acc, log) => { ... }, 0)
-const sampleErrorCount = 0
+const sampleErrorCount = sampleLogs.reduce((acc,log)=>{
+    return log.level === 'error' ? acc+= 1 : acc;
+},0)
 
 // 题 4 · forEach（副作用，无返回值，往外部数组累计）
 // 需求：把去空格后非空的 message 收集进 nonEmptyMessages。
 // 预期（4 条）：'Route planning started'、'Position confidence dropped'、'No valid route found'、'Motor overheat'
 const nonEmptyMessages = []
 // TODO: sampleLogs.forEach((log) => { ... })
+sampleLogs.forEach((log)=>{
+    if(log.message.trim() !== ''){
+        nonEmptyMessages.push(log.message);
+    }
+})
+
 
 // 题 5 · for...of（可中断循环）
 // 需求：找到第一条 level === 'error' 的日志，记下它的 message，找到就 break；没有则保持 null。
 // 预期：'No valid route found'
 let firstErrorMessage = null
 // TODO: for (const log of sampleLogs) { ... break }
+for (const log of sampleLogs){
+    if(log.level === 'error'){
+        firstErrorMessage = log.message;
+        break;
+    }
+}
