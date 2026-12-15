@@ -6,18 +6,21 @@
 
 // 题 1 · 命名导出：加法，返回两数之和
 // TODO: 用命名导出导出 add
-function add(a, b) {
+export function add(a, b) {
   // TODO: 返回 a + b
+  return a + b
 }
 
 // 题 2 · 命名导出：翻倍，返回 x 的 2 倍
 // TODO: 用命名导出导出 double
-function double(x) {
+export function double(x) {
   // TODO: 返回 x * 2
+  return x * 2
 }
 
 // 题 3 · 默认导出：三倍，返回 x 的 3 倍
 // TODO: 用默认导出导出 triple（注意：默认导出只能有一个）
-function triple(x) {
+export default function triple(x) {
   // TODO: 返回 x * 3
+  return x * 3
 }

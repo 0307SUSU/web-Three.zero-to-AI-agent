@@ -6,6 +6,7 @@
 
 // TODO: 从 './mathUtils.js' 导入默认导出 triple，以及命名导出 add、double
 // import ...
+import triple, {add, double} from './mathUtils.js'
 
 const rAdd = add(2, 3);    // 预期 5
 const rDouble = double(4); // 预期 8
