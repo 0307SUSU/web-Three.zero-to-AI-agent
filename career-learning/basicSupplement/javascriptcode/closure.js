@@ -11,6 +11,10 @@
 // TODO: 实现 createCounter（内部用一个 let 计数变量，返回操作它的函数）
 function createCounter() {
   // TODO
+  let count = 0;
+  return function(){
+    count++
+  }
 }
 
 const counter1 = createCounter();
@@ -33,6 +37,15 @@ const bCount = b(); // 预期 1
 // TODO: 实现 createBank（返回 increment、getCount 两个方法）
 function createBank() {
   // TODO
+  const count = 0;
+  return {
+    increment: function(){
+      count++;
+    },
+    getCount:function(){
+      return count;
+    }
+  }
 }
 
 const bank = createBank();
@@ -48,6 +61,15 @@ const bankAfter2 = bank.getCount(); // 预期 2
 // TODO: 实现 createHolder
 function createHolder() {
   // TODO
+  const value = 0;
+  return {
+    get: function(){
+      return value;
+    },
+    set: function(newval){
+      value = newval;
+    }
+  }
 }
 
 const holder = createHolder();
