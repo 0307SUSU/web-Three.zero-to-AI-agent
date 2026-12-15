@@ -63,10 +63,10 @@
 
 ### 1.1.5 闭包 / 作用域 / 模块系统
 
-- 状态：🔴 未掌握
-- 证据：无独立验证
+- 状态：🟢 掌握
+- 证据：2026-12-15 口述摸底通过；`closureModule/closure.js` 闭包四题 8 条断言 PASS；`closureModule/mathUtils.js` + `main.js` 模块导入导出 3 条断言 PASS（add=5、double=8、triple=12）
 - 问题编号：—
-- 备注：知识体系旧清单列为部分掌握，但缺脱稿证据，暂按未掌握处理
+- 备注：曾出现两类错误——内部函数漏 return（返回 undefined）、自增状态变量误用 const（抛 Assignment to constant），已纠正；闭包私有变量外部不可达性未单独断言
 
 ### 1.1.6 同步 / 异步边界判断
 
