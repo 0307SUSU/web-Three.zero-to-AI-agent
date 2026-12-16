@@ -17,7 +17,7 @@ function buildSummary(logs) {
   // TODO（纯同步）：遍历 logs，把 level === "error" 的条数写入 summary.errorCount。
   //   只能用 for / for...of / 数组方法，不要在这里引入异步。
   for ( let i = 0; i < logs.length; i++){
-    const level = log[i].level;
+    const level = logs[i].level;
     if(level === "error"){
       summary.errorCount++
     }
