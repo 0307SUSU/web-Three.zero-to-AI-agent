@@ -70,10 +70,10 @@
 
 ### 1.1.6 同步 / 异步边界判断
 
-- 状态：🟡 部分掌握
-- 证据：day02 事件循环演示
+- 状态：🟢 掌握
+- 证据：2026-12-16 口述通过；`syncAsync/judge.js` 四段同步/异步标注全对（含宏/微任务区分）；`syncAsync/timing.js` 2/2 PASS（errorCount=2、返回那一刻 onlineCount=null）
 - 问题编号：F-003（Monitoring）
-- 备注：曾怀疑同步遍历是异步，需先判断有无定时器 / Promise / await / I/O
+- 备注：能识别异步信号（定时器 / Promise/.then / fetch / I/O / 事件监听），知道回调≠异步、return 不等任何异步回调；曾犯 `log`/`logs` 变量名笔误（已修）。Promise 结果如何经 Promise/回调传递留 1.1.8，宏微任务混合顺序留 1.1.7
 
 ### 1.1.7 事件循环 / 宏任务 / 微任务
 
