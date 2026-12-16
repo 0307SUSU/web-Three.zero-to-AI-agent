@@ -13,7 +13,7 @@ setTimeout(() => out1.push("2"), 0);
 Promise.resolve().then(() => out1.push("3"));
 out1.push("4");
 // TODO: 填你预测的最终顺序，例如 ["1", "4", ...]
-const expected1 = [];
+const expected1 = ["1","4","3","2"];
 
 // 用例 2 · 嵌套：宏任务回调里再挂一个定时器和一个微任务
 const out2 = [];
@@ -26,7 +26,7 @@ setTimeout(() => {
 Promise.resolve().then(() => out2.push("4"));
 out2.push("5");
 // TODO: 填你预测的最终顺序
-const expected2 = [];
+const expected2 = ["1","5","4","2","3","x"];
 
 // 兜底：等所有宏任务跑完后，打印实际顺序与预测顺序对照
 setTimeout(() => {
