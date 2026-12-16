@@ -15,21 +15,21 @@ let x = 1;
 let n = 0;
 
 // 片段 1
-const doubled = logs.map(item => item * 2);
-// TODO: SYNC / ASYNC？依据信号：
+const doubled = logs.map(item => item * 2); 
+// TODO: SYNC / ASYNC？依据信号： sync,map是数组的回调函数方法，没有延迟执行也没有挂载到异步执行队列不存在异步
 
 // 片段 2
 setTimeout(() => {
   pending.push(x);
 }, 0);
-// TODO: SYNC / ASYNC？依据信号：宏任务 / 微任务？
+// TODO: ASYNC 依据信号：宏任务，定时器是异步宏任务，会延迟执行，根据它的第二个参数决定多久之后执行
 
 // 片段 3（注释掉避免真实发请求，只做判断）
 // fetch("/api/logs").then(res => res.json());
-// TODO: SYNC / ASYNC？依据信号：宏任务 / 微任务？
+// TODO: ASYNC 依据信号：微任务，fetch是接口请求方法，接口请求会等服务器返回结果，.then也是异步promise的方法，最终会返回新的promise，它是异步任务中的微任务
 
 // 片段 4
 for (const log of logs) {
   if (log.level === "error") n++;
 }
-// TODO: SYNC / ASYNC？依据信号：
+// TODO: SYNC 依据信号：循环是同步任务，不会挂载到异步执行队列
