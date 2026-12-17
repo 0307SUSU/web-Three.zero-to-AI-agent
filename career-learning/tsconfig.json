@@ -10,6 +10,7 @@
     "skipLibCheck": true
   },
   "include": [
+    "basicSupplement/typescriptcode/**/*.ts",
     "week01/day01/**/*.ts",
     "week01/day02/requestDemo.ts",
     "week01/day02/abortSignalDemo.ts",
