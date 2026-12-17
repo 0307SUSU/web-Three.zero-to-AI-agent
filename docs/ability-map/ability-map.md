@@ -73,14 +73,14 @@
 - 状态：🟢 掌握
 - 证据：2026-12-16 口述通过；`syncAsync/judge.js` 四段同步/异步标注全对（含宏/微任务区分）；`syncAsync/timing.js` 2/2 PASS（errorCount=2、返回那一刻 onlineCount=null）
 - 问题编号：F-003（Monitoring）
-- 备注：能识别异步信号（定时器 / Promise/.then / fetch / I/O / 事件监听），知道回调≠异步、return 不等任何异步回调；曾犯 `log`/`logs` 变量名笔误（已修）。Promise 结果如何经 Promise/回调传递留 1.1.8
+- 备注：能识别异步信号（定时器 / Promise/.then / fetch / I/O / 事件监听），知道回调≠异步、return 不等任何异步回调；曾犯 `log`/`logs` 变量名笔误（已修）
 
 ### 1.1.7 事件循环 / 宏任务 / 微任务
 
 - 状态：🟢 掌握
 - 证据：2026-12-16 口述通过（含宏任务内嵌套微任务/宏任务的注册时机）；`eventLoop.js` 两例 2/2 PASS（基础 `[1,4,3,2]`、嵌套 `[1,5,4,2,3,x]`）
 - 问题编号：—
-- 备注：能说清同步栈 → 清微任务 → 取宏任务 → 再清微任务的循环；`Promise.then`（微任务）先于 `setTimeout`（宏任务）；宏任务内部才注册的微任务排在该宏任务之后。复杂 Promise 链 / async-await 嵌套时序留 1.1.8
+- 备注：能说清同步栈 → 清微任务 → 取宏任务 → 再清微任务的循环；`Promise.then`（微任务）先于 `setTimeout`（宏任务）；宏任务内部才注册的微任务排在该宏任务之后。复杂 Promise 链 / async-await 深层嵌套时序留阶段 B/D 复测
 
 ### 1.1.8 Promise / async-await 恢复时机
 
@@ -100,10 +100,10 @@
 
 ### 1.2.2 unknown 与运行时校验
 
-- 状态：🟡 部分掌握
-- 证据：`validateSimulationLogFile` 9 个校验测试通过
+- 状态：🟢 掌握
+- 证据：2026-12-17 口述通过；`typescriptcode/unknownGuard.ts` 3/3 PASS（asString 字符串收窄、asNamedRecord 对象校验、parseFrame 仿真帧校验）；早前 `validateSimulationLogFile` 9 测试通过
 - 问题编号：K-004（Improving）
-- 备注：外部数据必须运行时校验，不能只靠类型声明
+- 备注：能区分 `any` 放弃检查 / `unknown` 验明正身；`typeof`/`in`/`Array.isArray`/`every` 是运行时真验货，`as` 仅编译期类型证明、不生成检查。本轮纠正两点：① `String(布尔)` 得到非空字符串恒为真，条件里应直接放布尔；② 数组须 `every` 逐个验元素类型。遗留：嵌套对象 / 联合类型校验、运行时校验库（zod 等）留阶段 B/D 复测
 
 ### 1.2.3 类型守卫 / 类型谓词
 
