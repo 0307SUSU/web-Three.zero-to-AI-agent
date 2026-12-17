@@ -65,28 +65,28 @@
 
 - 状态：🟢 掌握
 - 证据：2026-12-15 口述摸底通过；`closureModule/closure.js` 闭包四题 8 条断言 PASS；`closureModule/mathUtils.js` + `main.js` 模块导入导出 3 条断言 PASS（add=5、double=8、triple=12）
-- 问题编号：—
-- 备注：曾出现两类错误——内部函数漏 return（返回 undefined）、自增状态变量误用 const（抛 Assignment to constant），已纠正；闭包私有变量外部不可达性未单独断言
+- 问题编号：K-002、K-006
+- 备注：曾出现两类错误——内部函数漏 return（返回 undefined）、自增状态变量误用 const（抛 Assignment to constant），已纠正；`export default` 后不能接 `const/let` 声明（K-006）；闭包私有变量外部不可达性未单独断言
 
 ### 1.1.6 同步 / 异步边界判断
 
 - 状态：🟢 掌握
 - 证据：2026-12-16 口述通过；`syncAsync/judge.js` 四段同步/异步标注全对（含宏/微任务区分）；`syncAsync/timing.js` 2/2 PASS（errorCount=2、返回那一刻 onlineCount=null）
-- 问题编号：F-003（Monitoring）
-- 备注：能识别异步信号（定时器 / Promise/.then / fetch / I/O / 事件监听），知道回调≠异步、return 不等任何异步回调；曾犯 `log`/`logs` 变量名笔误（已修）
+- 问题编号：F-003（Monitoring）、A-001
+- 备注：能识别异步信号（定时器 / Promise/.then / fetch / I/O / 事件监听），知道回调≠异步、return 不等任何异步回调；曾犯 `log`/`logs` 变量名笔误（已修，A-001）
 
 ### 1.1.7 事件循环 / 宏任务 / 微任务
 
 - 状态：🟢 掌握
 - 证据：2026-12-16 口述通过（含宏任务内嵌套微任务/宏任务的注册时机）；`eventLoop.js` 两例 2/2 PASS（基础 `[1,4,3,2]`、嵌套 `[1,5,4,2,3,x]`）
-- 问题编号：—
+- 问题编号：F-003
 - 备注：能说清同步栈 → 清微任务 → 取宏任务 → 再清微任务的循环；`Promise.then`（微任务）先于 `setTimeout`（宏任务）；宏任务内部才注册的微任务排在该宏任务之后。复杂 Promise 链 / async-await 深层嵌套时序留阶段 B/D 复测
 
 ### 1.1.8 Promise / async-await 恢复时机
 
 - 状态：🟢 掌握
 - 证据：2026-12-17 口述通过；`promiseAsync.js` 3/3 PASS（async 取值 r1=8、链式 then 传值 r2=24、try/catch 接 reject caught='boom'）
-- 问题编号：F-002（Improving）
+- 问题编号：K-005（Improving）
 - 备注：掌握三状态与不可逆、链式 then 返回新 Promise 传值、await 暂停后续代码并进微任务、落定后恢复、async 函数返回值自动包成 Promise、调用方用 .then/await 取值；曾误判 async 返回原始值，补讲后掌握。复杂 Promise 链嵌套与真实 React 集成留阶段 B/D 复测
 
 ## 1.2 TypeScript 类型系统
