@@ -58,7 +58,7 @@ export function parseFrame(raw: unknown): Frame | null {
   if (typeof raw === "object" && raw !== null){
     const raws = raw as Frame;
     const channels = raws.channels;
-    if (typeof raws.frameId === "number" && typeof raws.timestamp === "number" && String(Array.isArray(channels))) {
+    if (typeof raws.frameId === "number" && typeof raws.timestamp === "number" && Array.isArray(channels) && channels.every(item => typeof item === "string")) {
       return raws
     }else {
       return null
