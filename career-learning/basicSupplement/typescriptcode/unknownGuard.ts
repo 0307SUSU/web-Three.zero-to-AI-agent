@@ -11,6 +11,11 @@
 // 题 1 · 基础收窄：input 若是字符串，返回大写后的字符串；否则返回 null。
 export function asString(input: unknown): string | null {
   // TODO: 先用 typeof 收窄成 string，再 toUpperCase；不是字符串就返回 null
+  if (typeof input === "string"){
+    return input.toUpperCase()
+  }else {
+    return null
+  }
 }
 
 // 题 2 · 基础对象校验：形状符合 { id: number; name: string } 时返回该对象，否则返回 null。
@@ -22,6 +27,18 @@ export function asNamedRecord(
   // 2) 用 "id" in input、"name" in input 判字段存在
   // 3) 断言成中间类型后，分别校验 typeof id === "number"、typeof name === "string"
   // 4) 通过则返回该对象，否则 null
+
+  if (typeof input === "object" && input !== null){
+    const val = input as {id: number, name: string};
+    let id = val.id; let name = val.name;
+    if (typeof id === "number" && typeof name === "string"){
+      return val
+    }else {
+      return null
+    }
+  }else {
+    return null
+  }
 }
 
 export interface Frame {
@@ -38,4 +55,15 @@ export function parseFrame(raw: unknown): Frame | null {
   // 2) frameId、timestamp 必须是 number
   // 3) channels 必须是数组，且每个元素都是 string（Array.isArray + every）
   // 4) 通过返回 { frameId, timestamp, channels }，否则 null
+  if (typeof raw === "object" && raw !== null){
+    const raws = raw as Frame;
+    const channels = raws.channels;
+    if (typeof raws.frameId === "number" && typeof raws.timestamp === "number" && String(Array.isArray(channels))) {
+      return raws
+    }else {
+      return null
+    }
+  }else {
+    return null
+  }
 }
