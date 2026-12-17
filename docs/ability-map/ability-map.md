@@ -84,10 +84,10 @@
 
 ### 1.1.8 Promise / async-await 恢复时机
 
-- 状态：🟡 部分掌握
-- 证据：day02 请求取消演示
+- 状态：🟢 掌握
+- 证据：2026-12-17 口述通过；`promiseAsync.js` 3/3 PASS（async 取值 r1=8、链式 then 传值 r2=24、try/catch 接 reject caught='boom'）
 - 问题编号：F-002（Improving）
-- 备注：真实 React 集成交待阶段再验证
+- 备注：掌握三状态与不可逆、链式 then 返回新 Promise 传值、await 暂停后续代码并进微任务、落定后恢复、async 函数返回值自动包成 Promise、调用方用 .then/await 取值；曾误判 async 返回原始值，补讲后掌握。复杂 Promise 链嵌套与真实 React 集成留阶段 B/D 复测
 
 ## 1.2 TypeScript 类型系统
 
