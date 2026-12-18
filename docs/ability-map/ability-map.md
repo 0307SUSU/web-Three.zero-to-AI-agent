@@ -107,10 +107,10 @@
 
 ### 1.2.3 类型守卫 / 类型谓词
 
-- 状态：🟡 部分掌握
-- 证据：2026-12-03 复测，讲解后追问答对（Improving）
+- 状态：🟢 掌握
+- 证据：2026-12-18 口述通过；`typescriptcode/predicateGuard.ts` 3/3 PASS（isNumber 数字谓词、isChannelSample 对象谓词、filterValidSamples 谓词数组收窄）；类型检查通过
 - 问题编号：K-004
-- 备注：谓词在 true 分支提供类型证明；普通 boolean 不触发收窄
+- 备注：谓词 `x is T` 在 true 分支提供类型证明，普通 boolean 不触发收窄；谓词是编译期承诺，运行时判断靠函数体；`in` 判字段存在、`typeof` 判类型；谓词配合 filter 收窄数组类型。本轮纠正：缺 `in` 显式校验、`let` 应 `const`、对已约束数组入参加多余防御分支
 
 ### 1.2.4 判别联合与类型收窄
 
