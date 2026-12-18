@@ -10,7 +10,6 @@
 // 题 1 · 基础谓词：判断 x 是否为 number。
 // 要求：返回类型写成谓词形式，函数体用 typeof 做真实判断。
 export function isNumber(x: unknown): x is number {
-  // TODO: 用 typeof x === "number" 判断；占位先返回 false，写完后删掉占位
   return typeof x === "number";
 }
 
@@ -25,12 +24,12 @@ export interface ChannelSample {
 //   2) "name" in x、"ok" in x
 //   3) 断言成中间类型后，分别校验 name 是 string、ok 是 boolean
 export function isChannelSample(x: unknown): x is ChannelSample {
-  // TODO: 按上面三步校验；占位先返回 false
   if (typeof x === "object" && x !== null) {
-    let xval = x as {name: string,ok: boolean}
-    if (typeof xval.name === "string" && typeof xval.ok === "boolean") {
+    if("name" in x && "ok" in x){
+    if (typeof x.name === "string" && typeof x.ok === "boolean") {
       return true;
     }
+  }
   }
   return false;
 }
@@ -39,9 +38,5 @@ export function isChannelSample(x: unknown): x is ChannelSample {
 // 要求：用题 2 的谓词配合 filter；返回类型已经标成 ChannelSample[]，
 // 这正是谓词在数组层面的收窄——filter 回调是谓词时，返回数组类型会被收窄。
 export function filterValidSamples(items: unknown[]): ChannelSample[] {
-  // TODO: items.filter(isChannelSample)；占位先返回空数组
-  if(typeof items === "object" && items !== null){
     return items.filter(isChannelSample);
-  }
-  return [];
 }
