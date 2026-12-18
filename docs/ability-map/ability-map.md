@@ -114,10 +114,10 @@
 
 ### 1.2.4 判别联合与类型收窄
 
-- 状态：🟡 部分掌握
-- 证据：2026-12-03 复测通过；`StatusView` 可区分 Props
-- 问题编号：—
-- 备注：先判别 `status` 再访问分支特有字段
+- 状态：🟢 掌握
+- 证据：2026-12-18 口述通过；`typescriptcode/discriminatedUnion.ts` 3/3 PASS（SimLoadState 四成员联合、describeState switch 穷尽、getSuccessFrames 三元收窄、filterSuccessFrames 循环收窄收集）；实现文件 strict 类型检查通过
+- 问题编号：K-004（Improving）
+- 备注：标签等值成立收窄到对应成员，分支外仍是联合；标签须为公共字段且取值为可区分子面量；普通 filter 回调不收窄，取特有字段用谓词回调或循环 + if。本轮纠正：filter 回调误传数组/null、外层多包一层数组、返回类型层数写错
 
 ### 1.2.5 泛型 / 复杂类型推导
 
